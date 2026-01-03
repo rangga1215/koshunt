@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Kost - KostHunt</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container">
+        <a href="index.html" class="logo"
+          ><i class="fa-solid fa-house-user"></i> KostHunt.</a
+        >
+      </div>
+    </nav>
+
+    <section class="section-padding" style="margin-top: 60px">
+      <div class="container">
+        <a
+          href="search.html"
+          style="
+            color: #666;
+            margin-bottom: 20px;
+            display: inline-block;
+            text-decoration: none;
+          "
+        >
+          <i class="fas fa-arrow-left"></i> Kembali
+        </a>
+
+        <div id="detailContainer" style="display: none">
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px">
+            <div class="left-content">
+              <div class="gallery-container">
+                <div class="main-image-wrapper">
+                  <button class="slider-btn prev-btn" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                  </button>
+
+                  <img id="detailImg" src="" alt="Foto Kost" />
+
+                  <button class="slider-btn next-btn" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                  </button>
+                </div>
+
+                <div class="thumbnail-row" id="thumbnailContainer"></div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 10px;
+                "
+              >
+                <h1 id="detailName" style="font-size: 2rem; color: #1f2937">
+                  Nama Kost
+                </h1>
+                <span id="detailType" class="badge" style="position: static"
+                  >Tipe</span
+                >
+              </div>
+
+              <p id="detailAddress" style="color: #6b7280; margin-bottom: 20px">
+                <i class="fas fa-map-marker-alt"></i> <span>Alamat</span>
+              </p>
+
+              <h3 style="margin-bottom: 10px">Deskripsi</h3>
+              <p
+                id="detailDesc"
+                style="margin-bottom: 30px; line-height: 1.8; color: #4b5563"
+              >
+                Deskripsi...
+              </p>
+
+              <h3 style="margin-bottom: 15px">Fasilitas Utama</h3>
+              <div
+                id="detailFacilities"
+                class="facilities"
+                style="font-size: 1.2rem; gap: 15px; display: flex"
+              ></div>
+            </div>
+
+            <div class="right-content">
+              <div
+                style="
+                  background: white;
+                  padding: 30px;
+                  border-radius: 15px;
+                  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+                  position: sticky;
+                  top: 100px;
+                "
+              >
+                <h4 style="color: #6b7280; margin-bottom: 10px">Mulai dari</h4>
+                <div
+                  class="price"
+                  style="
+                    font-size: 2rem;
+                    margin-bottom: 20px;
+                    color: #2563eb;
+                    font-weight: 700;
+                  "
+                >
+                  <span id="detailPrice">Rp 0</span>
+                  <span
+                    style="font-size: 1rem; color: #6b7280; font-weight: 400"
+                    >/ bulan</span
+                  >
+                </div>
+
+                <button
+                  id="btnSewa"
+                  class="btn-search"
+                  style="width: 100%; text-align: center; border-radius: 8px"
+                >
+                  <i class="fab fa-whatsapp" style="margin-right: 8px"></i>
+                  Ajukan Sewa
+                </button>
+
+                <p
+                  style="
+                    text-align: center;
+                    margin-top: 15px;
+                    font-size: 0.8rem;
+                    color: #9ca3af;
+                  "
+                >
+                  Tidak dikenakan biaya admin.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="loading" style="text-align: center; padding: 50px">
+          Memuat data...
+        </div>
+      </div>
+    </section>
+
+    <script src="data.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const params = new URLSearchParams(window.location.search);
+        const id = parseInt(params.get("id"));
+
+        const container = document.getElementById("detailContainer");
+        const loading = document.getElementById("loading");
+
+        const data = kostData.find((item) => item.id === id);
+
+        if (data) {
+          // Isi Data Teks
+          document.getElementById("detailName").innerText = data.name;
+          document.getElementById("detailType").innerText = data.type;
+
+          const badge = document.getElementById("detailType");
+          if (data.type === "Campur") badge.style.backgroundColor = "#8b5cf6";
+          else if (data.type === "Putra")
+            badge.style.backgroundColor = "#2563eb";
+          else badge.style.backgroundColor = "#ec4899";
+
+          document
+            .getElementById("detailAddress")
+            .querySelector("span").innerText =
+            data.address + " (" + data.location + ")";
+          document.getElementById("detailDesc").innerText = data.description;
+          document.getElementById("detailPrice").innerText =
+            "Rp " + data.price.toLocaleString("id-ID");
+
+          // --- LOGIKA SLIDER GAMBAR ---
+          const mainImg = document.getElementById("detailImg");
+          const thumbBox = document.getElementById("thumbnailContainer");
+          const prevBtn = document.getElementById("prevBtn");
+          const nextBtn = document.getElementById("nextBtn");
+
+          const images =
+            data.gallery && data.gallery.length > 0
+              ? data.gallery
+              : [data.image];
+          let currentIndex = 0;
+
+          function showImage(index) {
+            if (index < 0) {
+              currentIndex = images.length - 1;
+            } else if (index >= images.length) {
+              currentIndex = 0;
+            } else {
+              currentIndex = index;
+            }
+
+            mainImg.style.opacity = 0.5;
+            setTimeout(() => {
+              mainImg.src = images[currentIndex];
+              mainImg.style.opacity = 1;
+            }, 150);
+
+            const allThumbs = document.querySelectorAll(".thumb-img");
+            allThumbs.forEach((t, i) => {
+              if (i === currentIndex) {
+                t.classList.add("active");
+                t.scrollIntoView({
+                  behavior: "smooth",
+                  block: "nearest",
+                  inline: "center",
+                });
+              } else {
+                t.classList.remove("active");
+              }
+            });
+          }
+
+          thumbBox.innerHTML = "";
+          images.forEach((imgUrl, index) => {
+            const thumb = document.createElement("img");
+            thumb.src = imgUrl;
+            thumb.classList.add("thumb-img");
+            thumb.addEventListener("click", () => showImage(index));
+            thumbBox.appendChild(thumb);
+          });
+
+          showImage(0);
+
+          prevBtn.addEventListener("click", () => showImage(currentIndex - 1));
+          nextBtn.addEventListener("click", () => showImage(currentIndex + 1));
+
+          // --- FASILITAS ---
+          const facContainer = document.getElementById("detailFacilities");
+          facContainer.innerHTML = "";
+          data.facilities.forEach((fac) => {
+            let iconClass = "fa-check";
+            if (fac === "wifi") iconClass = "fa-wifi";
+            if (fac === "snowflake") iconClass = "fa-snowflake";
+            if (fac === "bath") iconClass = "fa-bath";
+            if (fac === "parking") iconClass = "fa-parking";
+            if (fac === "bed") iconClass = "fa-bed";
+            facContainer.innerHTML += `<i class="fas ${iconClass}" title="${fac}" style="color: #2563eb;"></i>`;
+          });
+
+          // ===============================================
+          // LOGIKA BARU: TOMBOL LANGSUNG KE WHATSAPP
+          // ===============================================
+          const btnSewa = document.getElementById("btnSewa");
+
+          btnSewa.addEventListener("click", () => {
+            // 1. Nomor Admin (Ganti dengan nomor WA asli, format 62...)
+            const nomorAdmin = "628123456789";
+
+            // 2. Pesan Otomatis (Mengambil Nama Kost & Lokasi dari data)
+            const pesan = `Halo Admin KostHunt, saya tertarik untuk menyewa *${data.name}* di ${data.location}. \n\nApakah kamar ini masih tersedia? Mohon info harga dan cara bookingnya. Terima kasih.`;
+
+            // 3. Buat URL WhatsApp API
+            const urlWA = `https://wa.me/${nomorAdmin}?text=${encodeURIComponent(
+              pesan
+            )}`;
+
+            // 4. Buka di Tab Baru
+            window.open(urlWA, "_blank");
+          });
+          // ===============================================
+
+          loading.style.display = "none";
+          container.style.display = "block";
+        } else {
+          loading.innerText = "Data Kost tidak ditemukan :(";
+        }
+      });
+    </script>
+  </body>
+</html>

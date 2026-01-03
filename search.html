@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cari Kost - KostHunt</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      .btn-back {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        color: #555; /* Warna abu-abu */
+        font-weight: 600;
+        margin-bottom: 15px; /* Jarak ke judul */
+        font-size: 16px;
+        transition: color 0.3s ease;
+      }
+
+      .btn-back:hover {
+        color: #2563eb; /* Berubah jadi biru saat di-hover */
+      }
+
+      .btn-back i {
+        margin-right: 8px; /* Jarak antara ikon dan teks */
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container">
+        <a href="index.html" class="logo"
+          ><i class="fa-solid fa-house-user"></i> KostHunt.</a
+        >
+      </div>
+    </nav>
+
+    <section class="section-padding" style="margin-top: 60px">
+      <div class="container">
+        <a href="index.html" class="btn-back">
+          <i class="fa-solid fa-arrow-left"></i> Kembali
+        </a>
+        <div class="section-title left-align">
+          <h2>Semua Pilihan Kost</h2>
+        </div>
+
+        <div class="card-grid" id="searchGrid"></div>
+      </div>
+    </section>
+
+    <script src="data.js"></script>
+    <script>
+      const grid = document.getElementById("searchGrid");
+
+      // Fungsi Render Card
+      if (typeof kostData !== "undefined") {
+        // Cek agar tidak error jika data.js belum load
+        kostData.forEach((item) => {
+          // Tentukan warna badge
+          let badgeColor = "#ec4899"; // Putri
+          if (item.type === "Campur") badgeColor = "#8b5cf6";
+          if (item.type === "Putra") badgeColor = "#2563eb";
+
+          // Generate Fasilitas HTML
+          let facHtml = "";
+          item.facilities.forEach((f) => {
+            let icon = "fa-check";
+            if (f === "wifi") icon = "fa-wifi";
+            if (f === "snowflake") icon = "fa-snowflake";
+            if (f === "bath") icon = "fa-bath";
+            if (f === "parking") icon = "fa-parking";
+            if (f === "bed") icon = "fa-bed";
+            facHtml += `<i class="fas ${icon}"></i>`;
+          });
+
+          const cardHTML = `
+                    <div class="kost-card">
+                        <div class="card-image">
+                            <img src="${item.image}" alt="${item.name}">
+                            <span class="badge" style="background-color: ${badgeColor}">${
+            item.type
+          }</span>
+                        </div>
+                        <div class="card-body">
+                            <span class="location"><i class="fas fa-map-pin"></i> ${
+                              item.location
+                            }</span>
+                            <h3>${item.name}</h3>
+                            <div class="facilities">
+                               ${facHtml}
+                            </div>
+                            <div class="price">Rp ${item.price.toLocaleString(
+                              "id-ID"
+                            )} <span>/ bulan</span></div>
+                            <a href="detail.html?id=${
+                              item.id
+                            }" class="btn-book" style="display:block; text-align:center; text-decoration:none;">Lihat Detail</a>
+                        </div>
+                    </div>
+                    
+                `;
+          grid.innerHTML += cardHTML;
+        });
+      } else {
+        console.error("Data kost tidak ditemukan (pastikan data.js terhubung)");
+      }
+    </script>
+  </body>
+</html>

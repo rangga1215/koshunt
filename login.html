@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masuk - KostHunt</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+      body {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f3f4f6;
+      }
+      .login-card {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+      }
+      .login-card h2 {
+        color: #2563eb;
+        margin-bottom: 10px;
+      }
+      .login-card p {
+        color: #6b7280;
+        margin-bottom: 30px;
+        font-size: 0.9rem;
+      }
+      .input-group {
+        margin-bottom: 20px;
+        text-align: left;
+      }
+      .input-group label {
+        display: block;
+        margin-bottom: 5px;
+        color: #374151;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .input-group input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        outline: none;
+        transition: 0.3s;
+      }
+      .input-group input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+      .btn-submit {
+        width: 100%;
+        padding: 12px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .btn-submit:hover {
+        background: #1e40af;
+      }
+      .error-msg {
+        color: #ef4444;
+        font-size: 0.85rem;
+        margin-top: 15px;
+        display: none;
+      }
+      .back-link {
+        display: block;
+        margin-top: 20px;
+        color: #6b7280;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .back-link:hover {
+        color: #2563eb;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-card">
+      <h2>Selamat Datang!</h2>
+      <p>Silahkan masuk untuk melanjutkan.</p>
+      <form id="loginForm">
+        <div class="input-group">
+          <label>Username</label>
+          <input
+            type="text"
+            id="username"
+            placeholder="admin atau user"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Masukan password"
+            required
+          />
+        </div>
+        <button type="submit" class="btn-submit">Masuk</button>
+        <p class="error-msg" id="errorMsg">Username atau Password salah!</p>
+      </form>
+      <a href="index.html" class="back-link">Kembali ke Beranda</a>
+    </div>
+
+    <script>
+      const loginForm = document.getElementById("loginForm");
+
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const user = document.getElementById("username").value;
+        const pass = document.getElementById("password").value;
+        const errorMsg = document.getElementById("errorMsg");
+
+        // --- LOGIKA LOGIN GANDA ---
+
+        // 1. Cek jika ADMIN
+        if (user === "admin" && pass === "admin123") {
+          localStorage.setItem("isLoggedIn", "true");
+          localStorage.setItem("username", "Superadmin");
+          localStorage.setItem("role", "admin"); // Role Admin
+
+          window.location.href = "dash.html"; // Admin ke Dashboard
+
+          // 2. Cek jika USER BIASA
+        } else if (user === "user" && pass === "user123") {
+          localStorage.setItem("isLoggedIn", "true");
+          localStorage.setItem("username", "Rifqi Nurur Rochman");
+          localStorage.setItem("role", "user"); // Role User
+
+          window.location.href = "index.html"; // User ke Home
+        } else {
+          // Salah Password
+          errorMsg.style.display = "block";
+        }
+      });
+    </script>
+  </body>
+</html>

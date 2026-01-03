@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KostHunt - Temukan Hunian Nyamanmu</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container">
+        <a href="#" class="logo"
+          ><i class="fa-solid fa-house-user"></i> KostHunt.</a
+        >
+        <ul class="nav-links">
+          <li><a href="#hero">Beranda</a></li>
+          <li><a href="#features">Keunggulan</a></li>
+          <li><a href="#recommendation">Rekomendasi</a></li>
+          <li><a href="#areas">Area Populer</a></li>
+
+          <li id="menuDashboard" style="display: none">
+            <a href="dash.html" class="dashboard-link">Dashboard</a>
+          </li>
+
+          <li><a href="login.html" class="btn-login" id="authBtn">Masuk</a></li>
+        </ul>
+        <div class="hamburger">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </nav>
+
+    <header id="hero" class="hero">
+      <div class="overlay"></div>
+      <div class="hero-content container">
+        <h1 id="welcomeText">Cari Kost Nyaman,<br />Harga Aman.</h1>
+        <p>
+          Ribuan pilihan kost terverifikasi di seluruh Indonesia menunggu Anda.
+        </p>
+        <div class="search-box">
+          <div class="input-group">
+            <i class="fas fa-map-marker-alt"></i>
+            <input type="text" placeholder="Mau cari kost di mana?" />
+          </div>
+          <button class="btn-search">Cari Sekarang</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="features" class="features section-padding">
+      <div class="container">
+        <div class="section-title">
+          <h2>Kenapa Pilih KostHunt?</h2>
+          <p>Solusi pencarian hunian terbaik untuk mahasiswa dan pekerja.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="icon-bg"><i class="fas fa-check-circle"></i></div>
+            <h3>Terverifikasi</h3>
+            <p>Semua data kost telah dicek tim kami demi keamanan Anda.</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-bg"><i class="fas fa-wallet"></i></div>
+            <h3>Harga Transparan</h3>
+            <p>Tidak ada biaya tersembunyi. Bayar sesuai harga yang tertera.</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-bg"><i class="fas fa-headset"></i></div>
+            <h3>Layanan 24/7</h3>
+            <p>Bantuan pelanggan siap membantu kendala pencarian Anda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="recommendation"
+      class="recommendation section-padding bg-light"
+    >
+      <div class="container">
+        <div class="header-flex">
+          <div class="section-title left-align">
+            <h2>Rekomendasi Pilihan</h2>
+            <p>Kost favorit bulan ini dengan fasilitas lengkap.</p>
+          </div>
+          <a href="search.html" class="view-all"
+            >Lihat Semua <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+        <div class="card-grid">
+          <div class="kost-card">
+            <div class="card-image">
+              <img
+                src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                alt="Kost Kamar"
+              />
+              <span class="badge">Putri</span>
+            </div>
+            <div class="card-body">
+              <span class="location"
+                ><i class="fas fa-map-pin"></i> Jakarta Selatan</span
+              >
+              <h3>Kost Melati Indah</h3>
+              <div class="facilities">
+                <i class="fas fa-wifi" title="Wifi"></i>
+                <i class="fas fa-snowflake" title="AC"></i>
+                <i class="fas fa-bath" title="Kamar Mandi Dalam"></i>
+              </div>
+              <div class="price">Rp 1.500.000 <span>/ bulan</span></div>
+              <a href="detail.html?id=1" class="btn-book" style="display:block; text-align:center; text-decoration: none;">Lihat Detail</a>
+            </div>
+          </div>
+
+          <div class="kost-card">
+            <div class="card-image">
+              <img
+                src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                alt="Kost Kamar"
+              />
+              <span class="badge campur">Campur</span>
+            </div>
+            <div class="card-body">
+              <span class="location"
+                ><i class="fas fa-map-pin"></i> Bandung</span
+              >
+              <h3>Kost Dago Asri</h3>
+              <div class="facilities">
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-parking"></i>
+              </div>
+              <div class="price">Rp 850.000 <span>/ bulan</span></div>
+              <a href="detail.html?id=2" class="btn-book" style="display:block; text-align:center; text-decoration: none;">Lihat Detail</a>
+            </div>
+          </div>
+
+          <div class="kost-card">
+            <div class="card-image">
+              <img
+                src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                alt="Kost Kamar"
+              />
+              <span class="badge putra">Putra</span>
+            </div>
+            <div class="card-body">
+              <span class="location"
+                ><i class="fas fa-map-pin"></i> Yogyakarta</span
+              >
+              <h3>Wisma Mahasiswa</h3>
+              <div class="facilities">
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-bed"></i>
+              </div>
+              <div class="price">Rp 600.000 <span>/ bulan</span></div>
+              <a href="detail.html?id=3" class="btn-book" style="display:block; text-align:center; text-decoration: none;">Lihat Detail</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section id="areas" class="areas section-padding">
+      <div class="container">
+        <div class="section-title">
+          <h2>Area Populer</h2>
+          <p>Banyak dicari oleh perantau.</p>
+        </div>
+        <div class="area-grid">
+          
+         <div
+            class="area-card"
+            style="background-image: url('https://images.unsplash.com/photo-1555899434-94d1368aa7af?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"
+          >
+            <h3>Jakarta</h3>
+          </div>
+
+
+          <div
+            class="area-card"
+            style="background-image: url('https://images.unsplash.com/photo-1584810359583-96fc3448beaa?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"
+          >
+            <h3>Yogyakarta</h3>
+          </div>
+
+          <div
+            class="area-card"
+            style="background-image: url('https://plus.unsplash.com/premium_photo-1690959214934-802fdf410b3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"
+          >
+            <h3>Surabaya</h3>
+          </div>
+
+        <div
+            class="area-card"
+            style="background-image: url('https://plus.unsplash.com/premium_photo-1677829177642-30def98b0963?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"
+          >
+            <h3>Bali</h3>
+          </div>
+
+
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-logo">
+          <h2>KostHunt.</h2>
+          <p>
+            Membantu Anda menemukan tempat tinggal impian dengan mudah dan aman.
+          </p>
+        </div>
+        <div class="footer-links">
+          <h4>Perusahaan</h4>
+          <ul>
+            <li><a href="#">Tentang Kami</a></li>
+            <li><a href="#">Karir</a></li>
+            <li><a href="#">Kontak</a></li>
+          </ul>
+        </div>
+        <div class="footer-social">
+          <h4>Ikuti Kami</h4>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2024 KostHunt Indonesia. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

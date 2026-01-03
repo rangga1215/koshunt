@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - KostHunt Admin</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="dash.css" />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="menu-btn">
+            <i class="fas fa-bars"></i>
+          </div>
+          <div class="search-btn" id="dashSearchBtn">
+            <i class="fas fa-search"></i>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a
+            href="index.html"
+            class="nav-item home-link"
+            title="Ke Website Utama"
+          >
+            <i class="fas fa-home"></i>
+          </a>
+
+          <a
+            href="#"
+            class="nav-item active"
+            data-target="view-dashboard"
+            title="Dashboard"
+          >
+            <i class="fas fa-th-large"></i>
+          </a>
+
+          <a
+            href="#"
+            class="nav-item"
+            data-target="view-favorit"
+            title="Favorit"
+          >
+            <i class="fas fa-heart"></i>
+          </a>
+
+          <a
+            href="#"
+            class="nav-item"
+            data-target="view-transaksi"
+            title="Riwayat Transaksi"
+          >
+            <i class="fas fa-file-invoice-dollar"></i>
+          </a>
+
+          <a
+            href="#"
+            class="nav-item"
+            data-target="view-info"
+            title="Info Aplikasi"
+          >
+            <i class="fas fa-info-circle"></i>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#" class="nav-item profile" id="btnLogout" title="Keluar">
+            <i class="fas fa-sign-out-alt"></i>
+          </a>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-header">
+          <h1>Welcome back, <span class="highlight">Superadmin</span></h1>
+          <p id="page-title-sub" style="color: #6b7280; font-size: 0.9rem">
+            Overview Dashboard
+          </p>
+        </header>
+
+        <div id="view-dashboard" class="content-section">
+          <section class="info-section">
+            <div class="info-header">
+              <h2>KostHunt - Ringkasan</h2>
+              <p class="subtitle">Statistik performa kost Anda bulan ini.</p>
+            </div>
+
+            <div
+              class="stats-grid"
+              style="
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+                margin-bottom: 30px;
+              "
+            >
+              <div
+                class="stat-card"
+                style="
+                  background: white;
+                  padding: 20px;
+                  border-radius: 12px;
+                  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+                "
+              >
+                <h3 style="font-size: 2rem; color: #2563eb">12</h3>
+                <p style="color: #6b7280">Penyewa Aktif</p>
+              </div>
+              <div
+                class="stat-card"
+                style="
+                  background: white;
+                  padding: 20px;
+                  border-radius: 12px;
+                  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+                "
+              >
+                <h3 style="font-size: 2rem; color: #f59e0b">5</h3>
+                <p style="color: #6b7280">Booking Baru</p>
+              </div>
+              <div
+                class="stat-card"
+                style="
+                  background: white;
+                  padding: 20px;
+                  border-radius: 12px;
+                  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+                "
+              >
+                <h3 style="font-size: 2rem; color: #10b981">Rp 15jt</h3>
+                <p style="color: #6b7280">Pendapatan</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="news-section">
+            <h3 class="section-label">Berita & Update Terbaru</h3>
+            <div class="cards-grid">
+              <div class="news-card">
+                <div class="card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1576495199011-eb94736d05d6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                    alt="Kampus"
+                  />
+                </div>
+                <div class="card-content">
+                  <span class="category">Universitas</span>
+                  <h4>Panduan Kost Dekat Kampus</h4>
+                  <div class="meta">Penulis: Admin • 27-09-24</div>
+                  <p>Tips memilih hunian yang strategis agar hemat ongkos...</p>
+                </div>
+              </div>
+              <div class="news-card">
+                <div class="card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                    alt="Makanan"
+                  />
+                </div>
+                <div class="card-content">
+                  <span class="category culinary">Kuliner</span>
+                  <h4>Rekomendasi Makanan Murah</h4>
+                  <div class="meta">Penulis: Editor • 28-09-24</div>
+                  <p>Daftar warteg dan katering murah meriah...</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="view-favorit" class="content-section hidden">
+          <h3 class="section-label">Kost yang Disukai Pengguna</h3>
+          <div class="cards-grid">
+            <div class="news-card">
+              <div class="card-img">
+                <img
+                  src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                  alt="Kost"
+                />
+              </div>
+              <div class="card-content">
+                <span class="category" style="color: #ec4899">Putri</span>
+                <h4>Kost Melati Indah</h4>
+                <div class="meta">
+                  <i class="fas fa-heart" style="color: red"></i> 124 Likes
+                </div>
+                <p>Jl. Melati No. 10, Cilandak, Jakarta Selatan</p>
+              </div>
+            </div>
+            <div class="news-card">
+              <div class="card-img">
+                <img
+                  src=""
+                  alt="Kost"
+                />
+              </div>
+              <div class="card-content">
+                <span class="category" style="color: #8b5cf6">Campur</span>
+                <h4>Kost Dago Asri</h4>
+                <div class="meta">
+                  <i class="fas fa-heart" style="color: red"></i> 98 Likes
+                </div>
+                <p>Jl. Dago Pakar No. 22, Bandung</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="view-transaksi" class="content-section hidden">
+          <h3 class="section-label">Riwayat Transaksi Terbaru</h3>
+          <div
+            style="
+              background: white;
+              border-radius: 12px;
+              overflow: hidden;
+              box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            "
+          >
+            <table
+              style="width: 100%; border-collapse: collapse; text-align: left"
+            >
+              <thead>
+                <tr
+                  style="background: #f9fafb; border-bottom: 2px solid #e5e7eb"
+                >
+                  <th style="padding: 15px">ID</th>
+                  <th style="padding: 15px">Penyewa</th>
+                  <th style="padding: 15px">Kost</th>
+                  <th style="padding: 15px">Tanggal</th>
+                  <th style="padding: 15px">Status</th>
+                  <th style="padding: 15px">Jumlah</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid #eee">
+                  <td style="padding: 15px">#INV-001</td>
+                  <td style="padding: 15px; font-weight: 600">Rifqi Nurur</td>
+                  <td style="padding: 15px">Kost Melati Indah</td>
+                  <td style="padding: 15px">02 Jan 2026</td>
+                  <td style="padding: 15px">
+                    <span
+                      style="
+                        background: #dcfce7;
+                        color: #166534;
+                        padding: 4px 8px;
+                        border-radius: 4px;
+                        font-size: 0.8rem;
+                        font-weight: 600;
+                      "
+                      >Lunas</span
+                    >
+                  </td>
+                  <td style="padding: 15px">Rp 1.500.000</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee">
+                  <td style="padding: 15px">#INV-002</td>
+                  <td style="padding: 15px; font-weight: 600">Budi Santoso</td>
+                  <td style="padding: 15px">Wisma Mahasiswa</td>
+                  <td style="padding: 15px">01 Jan 2026</td>
+                  <td style="padding: 15px">
+                    <span
+                      style="
+                        background: #dcfce7;
+                        color: #166534;
+                        padding: 4px 8px;
+                        border-radius: 4px;
+                        font-size: 0.8rem;
+                        font-weight: 600;
+                      "
+                      >Lunas</span
+                    >
+                  </td>
+                  <td style="padding: 15px">Rp 600.000</td>
+                </tr>
+                <tr>
+                  <td style="padding: 15px">#INV-003</td>
+                  <td style="padding: 15px; font-weight: 600">Siti Aminah</td>
+                  <td style="padding: 15px">Kost Dago Asri</td>
+                  <td style="padding: 15px">31 Des 2025</td>
+                  <td style="padding: 15px">
+                    <span
+                      style="
+                        background: #fef9c3;
+                        color: #854d0e;
+                        padding: 4px 8px;
+                        border-radius: 4px;
+                        font-size: 0.8rem;
+                        font-weight: 600;
+                      "
+                      >Pending</span
+                    >
+                  </td>
+                  <td style="padding: 15px">Rp 850.000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="view-info" class="content-section hidden">
+          <div
+            style="
+              background: white;
+              padding: 40px;
+              border-radius: 12px;
+              text-align: center;
+            "
+          >
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png"
+              alt="Info"
+              style="width: 100px; margin-bottom: 20px"
+            />
+            <h2 style="color: #2563eb">KostHunt Dashboard v1.0</h2>
+            <p style="color: #6b7280; margin-bottom: 20px">
+              Aplikasi manajemen kost berbasis web untuk memudahkan pengelolaan
+              properti, penyewa, dan laporan keuangan.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 20px">
+              <button class="btn-primary">Hubungi Support</button>
+              <button class="btn-primary" style="background: #6b7280">
+                Dokumentasi
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="dash.js"></script>
+
+    <script>
+      // Cek Login Sederhana
+      if (localStorage.getItem("isLoggedIn") !== "true") {
+        window.location.href = "login.html";
+      }
+    </script>
+  </body>
+</html>
